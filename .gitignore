@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+raw_data/
+dataset/*.sql
+*.dump
+*.backup
+*.pem
+*.ppk
+__pycache__/
+.ipynb_checkpoints/
