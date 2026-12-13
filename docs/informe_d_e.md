@@ -14,10 +14,10 @@
 | API de Metabase (con Python) | armar el dashboard con un script, para poder rehacerlo igual |
 | Docker y Docker Compose | levantar Postgres, pgAdmin y Metabase en contenedores, en local y en el servidor |
 | Git y GitHub | versionar el proyecto, trabajar en ramas y clonarlo en el servidor |
-| AWS S3 | guardar los csv originales (`raw/`) y los limpios (`clean/`), fuera del repo |
+| AWS S3 | guardar los csv originales (`raw/`), los limpios (`clean/`) y el dump de la base (`dump/`), fuera del repo |
 | AWS RDS | la base PostgreSQL en la nube, con `public` y `analytics` |
 | AWS EC2 (Linux) | servidor donde corren Metabase y pgAdmin con Docker |
-| AWS IAM | permisos para acceder a S3 |
+| AWS IAM | rol de la EC2 para leer el bucket de S3 sin guardar claves en el servidor |
 | Security Groups | abrir solo los puertos necesarios: 22 (SSH), 4000 (Metabase) y 8080 (pgAdmin) en la EC2, y 5432 en RDS solo desde la EC2 y el equipo |
 
 Los datos no se suben a GitHub: el repo tiene solo el código y el SQL.

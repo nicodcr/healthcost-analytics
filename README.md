@@ -28,3 +28,24 @@ Uso el dataset de Synthea (historias clinicas simuladas). Con un ETL en Python c
 7. `python metabase/crear_dashboard.py`
 
 El `.env` y `raw_data/` no se suben.
+
+## Despliegue en AWS
+
+| Servicio | Para que |
+|---|---|
+| S3 | bucket privado con los csv (`raw/` y `clean/`) y el dump de la base (`dump/`) |
+| RDS | Postgres 16 con `public` y `analytics` |
+| EC2 | t3.small con Amazon Linux 2023, corre pgAdmin y Metabase con Docker |
+| IAM | rol de la EC2 que solo puede leer el bucket |
+| Security Groups | EC2: 4000 (Metabase) y 8080 (pgAdmin) abiertos, 22 solo desde mi ip. RDS: 5432 solo desde la EC2 y mi ip |
+
+Pasos:
+
+1. Saque el dump de la base local con `pg_dump -Fc -n public -n analytics` y lo subi a S3 junto con los csv.
+2. Cree la EC2 con `aws/instalar_ec2.sh` como user data (instala git, docker, compose y el cliente de postgres, y clona el repo).
+3. En la EC2 copie `.env.sample` a `.env` con contraseñas nuevas, y agregue `DB_HOST` (endpoint de RDS) y `S3_BUCKET`.
+4. `docker compose -f docker-compose.aws.yml up -d`
+5. `bash aws/cargar_rds.sh` (baja el dump de S3 y lo restaura en RDS)
+6. `python3 metabase/crear_dashboard.py`
+
+El link y los usuarios del dashboard estan en la entrega de Academy.
