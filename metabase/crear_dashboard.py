@@ -45,6 +45,7 @@ base = bases[0] if bases else api('POST', '/api/database', {
     'details': {'host': env.get('DB_HOST', 'postgres-db'), 'port': 5432,
                 'dbname': env['POSTGRES_DB'], 'user': env['POSTGRES_USER'],
                 'password': env['POSTGRES_PASSWORD'],
+                'ssl': 'DB_HOST' in env,  # RDS pide ssl
                 'schema-filters-type': 'inclusion', 'schema-filters-patterns': 'analytics'},
 })
 BASE = base['id']
